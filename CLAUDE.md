@@ -11,15 +11,15 @@ Navy #0B1737, uniform white #FFFFFF, armband red #D7263D, blue spheres. Hand-dra
 ## Schema facts verified on the owner's phone
 - Actions that work: close, editPlayer, like, lyrics, next, playPause, previous, queue, repeat, shuffle, songInfo, details (the last two open the native song box). `options` opens the account options. `songMenu` and `menu` do NOT work.
 - Buttons: {"type":"button","action":"shuffle|repeat","size":30,...} — the app draws the icon and state.
-- Own sheets: top-level `sheets`, opened with "openSheet"; chips use box + "set":{key,value} + "when":"key=value" / "key!=value"; toggles use "toggle". Sheets do NOT scroll — keep them short.
+- Own sheets: top-level `sheets`, opened with "openSheet"; chips use box + "set":{key,value} + "when":"key=value" / "key!=value"; toggles use "toggle". Sheets with a fixed "height" only scroll with "scroll": true (no height = always scrolls).
 - Settings types seen: select, slider, toggle. No image picker, no carousel block (slideshow is faked with looping opacity keyframes).
-- Shader uniforms are auto-provided (never declared in the manifest): size, time, density, bass, level, playing, pill, pillShown. AGSL.
-- Image `animate` works in the player but NOT in pages (home) — use shaders for animation there.
+- Shader uniforms are auto-provided (never declared in the manifest). Player: size, time, density, progress, bass, level, playing... Pages: only size, time, density, touch, pressed, accent. Bar: adds pill, pillShown. AGSL.
+- In pages (home) only type-specific keys work: image = image/height/corner/when; no animate, x, y, opacity. `customise.settings` is a list of setting keys; sliders must be in top-level settings.
 - The player vertically centres content: making a block taller pushes everything up. Offset visuals with "y" instead of changing heights.
 - Video: {"type":"cover","aspect":"16:9","size":1,"media":"video"} inside a `view=video` column.
 - Page backgrounds are cropped to the phone aspect (1080x2400): compose wallpapers at that size.
 
-## Current state (4.2)
+## Current state (4.3)
 Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), wave visualizer (balls on a line) with 4 portrait spheres, options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
 Not yet verified on the phone: the latest wave visualizer (balls.agsl) and the portrait sphere positions (y=78 on the wave line).
 

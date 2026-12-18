@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.2",
+ "version": "4.3",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -35,83 +35,12 @@
   "customise": {
    "title": "Options",
    "settings": [
-    {
-     "key": "art",
-     "label": "Artwork",
-     "type": "select",
-     "default": "escoba",
-     "options": [
-      {
-       "value": "escoba",
-       "label": "Broomstick"
-      },
-      {
-       "value": "pina",
-       "label": "Pineapples"
-      },
-      {
-       "value": "clase",
-       "label": "Class"
-      },
-      {
-       "value": "rojo",
-       "label": "Red"
-      },
-      {
-       "value": "rotulo",
-       "label": "Lettering"
-      },
-      {
-       "value": "recreo",
-       "label": "Recess"
-      },
-      {
-       "value": "koigeba",
-       "label": "Koi Geba"
-      },
-      {
-       "value": "slideshow",
-       "label": "Slideshow"
-      }
-     ]
-    },
-    {
-     "key": "bar",
-     "label": "Progress bar",
-     "type": "select",
-     "default": "truck",
-     "options": [
-      {
-       "value": "truck",
-       "label": "Truck"
-      },
-      {
-       "value": "plain",
-       "label": "Normal"
-      }
-     ]
-    },
-    {
-     "key": "spheres",
-     "label": "Audio visualizer",
-     "type": "toggle",
-     "default": "true"
-    },
-    {
-     "key": "faces",
-     "label": "Girls in the spheres",
-     "type": "toggle",
-     "default": "true"
-    },
-    {
-     "key": "size",
-     "label": "Player size",
-     "type": "slider",
-     "min": 0.8,
-     "max": 1.1,
-     "step": 0.05,
-     "default": 0.9
-    }
+    "view",
+    "art",
+    "bar",
+    "spheres",
+    "faces",
+    "size"
    ]
   },
   "blocks": [
@@ -1440,83 +1369,12 @@
    "customise": {
     "title": "Options",
     "settings": [
-     {
-      "key": "art",
-      "label": "Artwork",
-      "type": "select",
-      "default": "escoba",
-      "options": [
-       {
-        "value": "escoba",
-        "label": "Broomstick"
-       },
-       {
-        "value": "pina",
-        "label": "Pineapples"
-       },
-       {
-        "value": "clase",
-        "label": "Class"
-       },
-       {
-        "value": "rojo",
-        "label": "Red"
-       },
-       {
-        "value": "rotulo",
-        "label": "Lettering"
-       },
-       {
-        "value": "recreo",
-        "label": "Recess"
-       },
-       {
-        "value": "koigeba",
-        "label": "Koi Geba"
-       },
-       {
-        "value": "slideshow",
-        "label": "Slideshow"
-       }
-      ]
-     },
-     {
-      "key": "bar",
-      "label": "Progress bar",
-      "type": "select",
-      "default": "truck",
-      "options": [
-       {
-        "value": "truck",
-        "label": "Truck"
-       },
-       {
-        "value": "plain",
-        "label": "Normal"
-       }
-      ]
-     },
-     {
-      "key": "spheres",
-      "label": "Audio visualizer",
-      "type": "toggle",
-      "default": "true"
-     },
-     {
-      "key": "faces",
-      "label": "Girls in the spheres",
-      "type": "toggle",
-      "default": "true"
-     },
-     {
-      "key": "size",
-      "label": "Player size",
-      "type": "slider",
-      "min": 0.8,
-      "max": 1.1,
-      "step": 0.05,
-      "default": 0.9
-     }
+     "view",
+     "art",
+     "bar",
+     "spheres",
+     "faces",
+     "size"
     ]
    },
    "blocks": [
@@ -2912,6 +2770,15 @@
    "label": "Girls in the spheres",
    "type": "toggle",
    "default": "true"
+  },
+  {
+   "key": "size",
+   "label": "Player size",
+   "type": "slider",
+   "min": 0.8,
+   "max": 1.1,
+   "step": 0.05,
+   "default": "1"
   }
  ],
  "pages": [
@@ -2998,226 +2865,8 @@
          "type": "image",
          "image": "images/art_escoba.jpg",
          "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 1.0
-           },
-           "12.8%": {
-            "opacity": 1.0
-           },
-           "14.3%": {
-            "opacity": 0.0
-           },
-           "98.5%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 1.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_pina.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "12.8%": {
-            "opacity": 0.0
-           },
-           "14.3%": {
-            "opacity": 1.0
-           },
-           "27.1%": {
-            "opacity": 1.0
-           },
-           "28.6%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_koigeba.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "27.1%": {
-            "opacity": 0.0
-           },
-           "28.6%": {
-            "opacity": 1.0
-           },
-           "41.4%": {
-            "opacity": 1.0
-           },
-           "42.9%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_clase.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "41.4%": {
-            "opacity": 0.0
-           },
-           "42.9%": {
-            "opacity": 1.0
-           },
-           "55.6%": {
-            "opacity": 1.0
-           },
-           "57.1%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_rojo.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "55.6%": {
-            "opacity": 0.0
-           },
-           "57.1%": {
-            "opacity": 1.0
-           },
-           "69.9%": {
-            "opacity": 1.0
-           },
-           "71.4%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_rotulo.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "69.9%": {
-            "opacity": 0.0
-           },
-           "71.4%": {
-            "opacity": 1.0
-           },
-           "84.2%": {
-            "opacity": 1.0
-           },
-           "85.7%": {
-            "opacity": 0.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
-        },
-        {
-         "type": "image",
-         "image": "images/art_recreo.jpg",
-         "height": 186,
-         "when": "art=slideshow",
-         "animate": {
-          "keyframes": {
-           "from": {
-            "opacity": 0.0
-           },
-           "84.2%": {
-            "opacity": 0.0
-           },
-           "85.7%": {
-            "opacity": 1.0
-           },
-           "98.5%": {
-            "opacity": 1.0
-           },
-           "to": {
-            "opacity": 0.0
-           }
-          },
-          "duration": 28000,
-          "easing": "linear",
-          "clock": "time",
-          "repeat": "loop"
-         },
-         "corner": 0
+         "corner": 0,
+         "when": "art=slideshow"
         },
         {
          "type": "image",
@@ -3513,7 +3162,7 @@
        "corner": 0
       }
      ],
-     "route": "library"
+     "route": "library/albums"
     },
     {
      "type": "card",
@@ -3677,7 +3326,7 @@
        "corner": 0
       }
      ],
-     "route": "library"
+     "route": "library/albums"
     },
     {
      "type": "card",
@@ -4948,7 +4597,8 @@
       }
      ]
     }
-   ]
+   ],
+   "scroll": true
   }
  },
  "actions": [
