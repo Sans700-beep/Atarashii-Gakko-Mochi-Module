@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.5.1",
+ "version": "5.0",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -1525,18 +1525,18 @@
     "blocks": [
      {
       "type": "stack",
-      "height": 242,
+      "height": 137,
       "blocks": [
        {
         "type": "image",
         "image": "images/vinyl.png",
-        "width": 232,
-        "height": 232
+        "width": 131,
+        "height": 131
        },
        {
         "type": "cover",
-        "width": 155,
-        "height": 155,
+        "width": 88,
+        "height": 88,
         "fit": "crop",
         "shape": "circle",
         "spin": true,
@@ -1545,31 +1545,31 @@
        {
         "type": "image",
         "image": "images/heart_off.png",
-        "width": 37,
-        "height": 37,
-        "x": 109,
-        "y": 98,
+        "width": 30,
+        "height": 30,
+        "x": 62,
+        "y": 52,
         "when": "!@liked"
        },
        {
         "type": "image",
         "image": "images/heart_on.png",
-        "width": 37,
-        "height": 37,
-        "x": 109,
-        "y": 98,
+        "width": 30,
+        "height": 30,
+        "x": 62,
+        "y": 52,
         "when": "@liked"
        },
        {
         "type": "box",
-        "width": 42,
-        "height": 42,
+        "width": 34,
+        "height": 34,
         "padding": 0,
         "corner": 0,
         "gap": 0,
         "action": "like",
-        "x": 109,
-        "y": 98
+        "x": 62,
+        "y": 52
        }
       ]
      }
@@ -1582,44 +1582,44 @@
     "blocks": [
      {
       "type": "stack",
-      "height": 242,
+      "height": 137,
       "blocks": [
        {
         "type": "cover",
         "aspect": "16:9",
-        "size": 1,
         "corner": 16,
         "media": "video",
-        "shadow": true
+        "shadow": true,
+        "height": 128
        },
        {
         "type": "image",
         "image": "images/heart_off.png",
-        "width": 37,
-        "height": 37,
-        "x": 109,
-        "y": 102,
+        "width": 30,
+        "height": 30,
+        "x": 80,
+        "y": 52,
         "when": "!@liked"
        },
        {
         "type": "image",
         "image": "images/heart_on.png",
-        "width": 37,
-        "height": 37,
-        "x": 109,
-        "y": 102,
+        "width": 30,
+        "height": 30,
+        "x": 80,
+        "y": 52,
         "when": "@liked"
        },
        {
         "type": "box",
-        "width": 42,
-        "height": 42,
+        "width": 34,
+        "height": 34,
         "padding": 0,
         "corner": 0,
         "gap": 0,
         "action": "like",
-        "x": 109,
-        "y": 102
+        "x": 80,
+        "y": 52
        }
       ]
      }
@@ -1631,28 +1631,234 @@
     "when": "view=lyrics",
     "blocks": [
      {
-      "type": "box",
-      "width": 328,
-      "height": 292,
-      "padding": 16,
-      "corner": 16,
-      "gap": 8,
-      "fill": "#FFFFFF",
-      "stroke": 2.5,
-      "strokeColor": "#0A0F24",
-      "action": "lyrics",
+      "type": "stack",
+      "height": 248,
       "blocks": [
        {
-        "type": "lyrics",
-        "style": "custom",
-        "height": 258,
-        "size": 20,
-        "color": "#8A86A0",
-        "sung": "#0B1737",
-        "active": "#0B1737",
-        "align": "center",
-        "lines": 2,
-        "sweep": true
+        "type": "box",
+        "width": 328,
+        "height": 248,
+        "padding": 16,
+        "corner": 16,
+        "gap": 8,
+        "fill": "#FFFFFF",
+        "stroke": 2.5,
+        "strokeColor": "#0A0F24",
+        "action": "lyrics",
+        "blocks": [
+         {
+          "type": "lyrics",
+          "style": "custom",
+          "height": 216,
+          "size": 20,
+          "color": "#8A86A0",
+          "sung": "#0B1737",
+          "active": "#0B1737",
+          "align": "center",
+          "lines": 2,
+          "sweep": true
+         }
+        ]
+       },
+       {
+        "type": "image",
+        "image": "images/viz_girl1.png",
+        "width": 44,
+        "height": 44,
+        "x": -138,
+        "y": -98,
+        "animate": {
+         "keyframes": {
+          "from": {
+           "rotate": -8,
+           "y": 0
+          },
+          "25%": {
+           "y": -5
+          },
+          "50%": {
+           "rotate": 8,
+           "y": 0
+          },
+          "75%": {
+           "y": -5
+          },
+          "to": {
+           "rotate": -8,
+           "y": 0
+          }
+         },
+         "duration": 900,
+         "repeat": "loop",
+         "easing": "smooth"
+        },
+        "on": {
+         "beat": {
+          "keyframes": {
+           "from": {
+            "scale": 1
+           },
+           "40%": {
+            "scale": 1.12
+           },
+           "to": {
+            "scale": 1
+           }
+          },
+          "duration": 260,
+          "easing": "smooth"
+         }
+        }
+       },
+       {
+        "type": "image",
+        "image": "images/viz_girl2.png",
+        "width": 44,
+        "height": 44,
+        "x": 138,
+        "y": -98,
+        "animate": {
+         "keyframes": {
+          "from": {
+           "rotate": 8,
+           "y": 0
+          },
+          "25%": {
+           "y": -5
+          },
+          "50%": {
+           "rotate": -8,
+           "y": 0
+          },
+          "75%": {
+           "y": -5
+          },
+          "to": {
+           "rotate": 8,
+           "y": 0
+          }
+         },
+         "duration": 900,
+         "repeat": "loop",
+         "easing": "smooth"
+        },
+        "on": {
+         "beat": {
+          "keyframes": {
+           "from": {
+            "scale": 1
+           },
+           "40%": {
+            "scale": 1.12
+           },
+           "to": {
+            "scale": 1
+           }
+          },
+          "duration": 260,
+          "easing": "smooth"
+         }
+        }
+       },
+       {
+        "type": "image",
+        "image": "images/viz_girl3.png",
+        "width": 44,
+        "height": 44,
+        "x": -138,
+        "y": 98,
+        "animate": {
+         "keyframes": {
+          "from": {
+           "rotate": -8,
+           "y": 0
+          },
+          "25%": {
+           "y": -5
+          },
+          "50%": {
+           "rotate": 8,
+           "y": 0
+          },
+          "75%": {
+           "y": -5
+          },
+          "to": {
+           "rotate": -8,
+           "y": 0
+          }
+         },
+         "duration": 900,
+         "repeat": "loop",
+         "easing": "smooth"
+        },
+        "on": {
+         "beat": {
+          "keyframes": {
+           "from": {
+            "scale": 1
+           },
+           "40%": {
+            "scale": 1.12
+           },
+           "to": {
+            "scale": 1
+           }
+          },
+          "duration": 260,
+          "easing": "smooth"
+         }
+        }
+       },
+       {
+        "type": "image",
+        "image": "images/viz_girl4.png",
+        "width": 44,
+        "height": 44,
+        "x": 138,
+        "y": 98,
+        "animate": {
+         "keyframes": {
+          "from": {
+           "rotate": 8,
+           "y": 0
+          },
+          "25%": {
+           "y": -5
+          },
+          "50%": {
+           "rotate": -8,
+           "y": 0
+          },
+          "75%": {
+           "y": -5
+          },
+          "to": {
+           "rotate": 8,
+           "y": 0
+          }
+         },
+         "duration": 900,
+         "repeat": "loop",
+         "easing": "smooth"
+        },
+        "on": {
+         "beat": {
+          "keyframes": {
+           "from": {
+            "scale": 1
+           },
+           "40%": {
+            "scale": 1.12
+           },
+           "to": {
+            "scale": 1
+           }
+          },
+          "duration": 260,
+          "easing": "smooth"
+         }
+        }
        }
       ]
      }
@@ -1926,7 +2132,7 @@
    {
     "type": "column",
     "gap": 0,
-    "when": "view=art",
+    "when": "view!=lyrics",
     "blocks": [
      {
       "type": "stack",

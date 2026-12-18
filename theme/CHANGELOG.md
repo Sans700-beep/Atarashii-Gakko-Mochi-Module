@@ -1,3 +1,8 @@
+# 5.0 (Sans700)
+- The singing girl and her speech bubble now appear in the Disc and Video views too, not only Artwork.
+- Lyrics view: the four girls dance in the corners of the big lyrics card.
+- Disc and Video views resized to fit the screen with the bubble; the Lyrics view no longer runs off the bottom of the screen.
+
 # 4.5.1 (Sans700) - fix
 - The lyric bubble now shows as a full oval (the player was too tall, so the app was squashing it into a strip); red shadow removed.
 - Artwork view a bit smaller and tighter spacing to make room.
