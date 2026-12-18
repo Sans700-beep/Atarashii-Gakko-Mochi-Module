@@ -1,3 +1,7 @@
+# 4.4.2 (Sans700) - fix
+- Visualizer "Blue Sphere Stage": the girls inside glossy blue spheres like the album art, over real spectrum bars; spheres glow and bob with the music, squash in a wave on each beat, manga impact rings on big hits, rising bubbles when it's loud.
+- Lyrics box is now a manga speech bubble: its tail moves to the girl who "sings" every two lyric lines, all four tails on every fifth turn, and a thought bubble ("humming") when there are no synced lyrics.
+
 # 4.4.1 (Sans700) - fix
 - Audio visualizer redone: real spectrum bars from Mochy in armband red with white tips.
 - The four girls stand above the bars and jump with the music; a manga-style impact ring bursts behind each one.

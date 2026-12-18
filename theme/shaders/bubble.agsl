@@ -1,0 +1,190 @@
+// Atarashii Gakko - manga speech bubble for the lyrics card (player, view=art).
+// The tail points at the girl who "sings" the current lyric line (girls at x = -126, -42, 42, 126 dp
+// from the centre, drawn by the visualizer block right below). Mochy has no data on who sings, so the
+// speaker is a fixed, song-seeded pattern over the line index: two lines per girl, every girl once per
+// round (shuffled), and every fifth turn the whole group shouts together (four tails).
+// Body and tail are ONE distance field, so the navy outline runs unbroken around the joint.
+// The block is 328 x 104 dp; everything below is in design dp (u = pixels per dp).
+// The same body (no tail) is baked into images/bubble_body.png underneath, in case shaders cannot run.
+
+uniform float2 size;
+uniform float time;
+uniform float line;
+uniform float lineCount;
+uniform float lineProgress;
+uniform float duration;
+
+const float W = 328.0;
+const float CX = 164.0;          // block centre = column centre
+const float BX = 162.0;          // body centre (2 dp left so body + shadow look centred)
+const float BY = 41.0;
+const float HX = 154.0;          // body half size
+const float HY = 38.0;
+const float RAD = 22.0;          // body corner radius
+const float BASEY = 70.0;        // tail base, hidden inside the body
+const float TIPY = 99.0;         // tail tip (leaves room for the 4 dp shadow inside 104)
+const float STROKE = 2.6;        // navy outline
+const float SX = 3.5;            // red drop shadow offset
+const float SY = 4.0;
+
+float sdRoundBox(float2 p, float2 b, float r) {
+    float2 q = abs(p) - b + r;
+    return length(max(q, float2(0.0))) + min(max(q.x, q.y), 0.0) - r;
+}
+
+// exact triangle distance (negative inside)
+float sdTri(float2 p, float2 p0, float2 p1, float2 p2) {
+    float2 e0 = p1 - p0;
+    float2 e1 = p2 - p1;
+    float2 e2 = p0 - p2;
+    float2 v0 = p - p0;
+    float2 v1 = p - p1;
+    float2 v2 = p - p2;
+    float2 pq0 = v0 - e0 * clamp(dot(v0, e0) / dot(e0, e0), 0.0, 1.0);
+    float2 pq1 = v1 - e1 * clamp(dot(v1, e1) / dot(e1, e1), 0.0, 1.0);
+    float2 pq2 = v2 - e2 * clamp(dot(v2, e2) / dot(e2, e2), 0.0, 1.0);
+    float s = sign(e0.x * e2.y - e0.y * e2.x);
+    float2 d = min(min(float2(dot(pq0, pq0), s * (v0.x * e0.y - v0.y * e0.x)),
+                       float2(dot(pq1, pq1), s * (v1.x * e1.y - v1.y * e1.x))),
+                       float2(dot(pq2, pq2), s * (v2.x * e2.y - v2.y * e2.x)));
+    return -sqrt(d.x) * sign(d.y);
+}
+
+float smin(float a, float b, float k) {
+    float h = clamp(0.5 + 0.5 * (b - a) / k, 0.0, 1.0);
+    return mix(b, a, h) - k * h * (1.0 - h);
+}
+
+// ease-out-back: a quick pop with a little overshoot
+float pop(float t) {
+    float x = clamp(t, 0.0, 1.0) - 1.0;
+    return 1.0 + 2.70158 * x * x * x + 1.70158 * x * x;
+}
+
+float girlX(float s) { return -126.0 + 84.0 * s; }
+
+float hash(float n) {
+    float seed = lineCount * 0.137 + floor(duration) * 0.0731;
+    return fract(sin(n * 91.345 + seed * 47.0) * 43758.5453);
+}
+
+// n-th solo turn -> girl 0..3; every round of four visits each girl once, in a shuffled order
+float soloAt(float n) {
+    float cyc = floor(n / 4.0);
+    float k = n - cyc * 4.0;
+    float p = floor(hash(cyc) * 24.0);
+    float c0 = floor(p / 6.0);
+    float r = p - c0 * 6.0;
+    float c1 = floor(r / 2.0);
+    float c2 = r - c1 * 2.0;
+    float e0 = c0;
+    float e1 = c1 + step(e0, c1);
+    float lo = min(e0, e1);
+    float hi = max(e0, e1);
+    float e2 = c2;
+    e2 += step(lo, e2);
+    e2 += step(hi, e2);
+    float e3 = 6.0 - e0 - e1 - e2;
+    if (k < 0.5) return e0;
+    if (k < 1.5) return e1;
+    if (k < 2.5) return e2;
+    return e3;
+}
+
+// lyric line -> girl 0..3, or 4 = all of them
+float speakerOf(float ln) {
+    float t = floor(ln / 2.0);                 // two lines per turn
+    float f = floor(t / 5.0);
+    if (t - f * 5.0 > 3.5) return 4.0;         // every fifth turn: everybody
+    return soloAt(t - f);
+}
+
+float tail(float2 q, float s, float len, float hw, float tipY) {
+    if (len < 0.02) return 1000.0;
+    float xg = girlX(s);
+    float2 base = float2(CX + xg * 0.8, BASEY);
+    float2 tip = base + (float2(CX + xg, tipY) - base) * len;
+    return sdTri(q, float2(base.x - hw, BASEY), float2(base.x + hw, BASEY), tip);
+}
+
+float circle(float2 q, float2 c, float r) { return length(q - c) - r; }
+
+// mode: 0 one girl, 1 all four, 2 thought dots (no lyrics / before the first line / after the last)
+float shape(float2 q, float mode, float s, float len) {
+    float d = sdRoundBox(q - float2(BX, BY), float2(HX, HY), RAD);
+    if (mode < 0.5) {
+        d = smin(d, tail(q, s, len, 17.0, TIPY), 3.0);
+    } else if (mode < 1.5) {
+        for (int i = 0; i < 4; i++) {
+            d = smin(d, tail(q, float(i), len, 11.0, TIPY - 4.0), 2.5);
+        }
+    } else {
+        float xg = girlX(s);
+        float bx = CX + xg * 0.8;
+        float tx = CX + xg;
+        float r = clamp(len, 0.0, 1.2);
+        d = min(d, circle(q, float2(mix(bx, tx, 0.12), 86.9 + sin(time * 3.0) * 0.8), 5.6 * r));
+        d = min(d, circle(q, float2(mix(bx, tx, 0.52), 93.0 + sin(time * 3.0 - 0.9) * 0.8), 4.2 * r));
+        d = min(d, circle(q, float2(mix(bx, tx, 0.90), 97.6 + sin(time * 3.0 - 1.8) * 0.6), 3.0 * r));
+    }
+    return d;
+}
+
+half4 main(float2 p) {
+    float u = size.x / W;
+    float2 q = p / u;
+    float aa = 0.75 / u;
+
+    // who speaks, and how far the tail has popped out
+    float mode = 0.0;
+    float s = 1.0;
+    float len = 1.0;
+    if (lineCount < 0.5) {
+        // no synced lyrics: thought bubble, drifting from girl to girl every 3.5 s
+        mode = 2.0;
+        float cyc = floor(time / 3.5);
+        s = soloAt(cyc);
+        len = pop((time / 3.5 - cyc) / 0.12);
+    } else if (line < -0.5) {
+        // intro: the first singer is "about to speak"
+        mode = 2.0;
+        s = speakerOf(0.0);
+        if (s > 3.5) s = 1.0;
+    } else if (line > lineCount - 0.5) {
+        // after the last line
+        mode = 2.0;
+        s = speakerOf(lineCount - 1.0);
+        if (s > 3.5) s = 1.0;
+    } else {
+        s = speakerOf(line);
+        float prev = line > 0.5 ? speakerOf(line - 1.0) : -1.0;
+        if (s > 3.5) mode = 1.0;
+        // the tail only pops when the speaker changes; the same girl keeps talking smoothly
+        if (abs(s - prev) > 0.5) len = pop(lineProgress / 0.1);
+    }
+
+    float d = shape(q, mode, s, len);
+    float ds = shape(q - float2(SX, SY), mode, s, len);
+
+    float3 navy = float3(0.043, 0.090, 0.216);   // #0B1737
+    float3 red = float3(0.843, 0.149, 0.239);    // #D7263D
+    float3 tone = float3(0.851, 0.878, 0.937);
+
+    // screen-tone dots fading out from the top-right corner (45 degree grid, 5 dp pitch)
+    float2 g = float2(q.x + q.y, q.x - q.y) * 0.7071 / 5.0;
+    float dotDist = length(fract(g) - 0.5) * 5.0;
+    float2 fq = (q - float2(316.0, 3.0)) / float2(92.0, 50.0);
+    float fade = clamp(1.0 - length(fq), 0.0, 1.0);
+    float rr = 1.7 * fade;
+    float dotA = (1.0 - smoothstep(rr - aa, rr + aa, dotDist)) * step(0.15, rr);
+    float3 paper = mix(float3(1.0), tone, dotA);
+
+    float shadowA = 1.0 - smoothstep(-aa, aa, ds);
+    float fillA = 1.0 - smoothstep(-aa, aa, d);
+    float inner = 1.0 - smoothstep(-STROKE - aa, -STROKE + aa, d);
+    float3 ink = mix(navy, paper, inner);
+
+    float4 col = float4(red * shadowA, shadowA);
+    col = float4(ink * fillA, fillA) + col * (1.0 - fillA);
+    return half4(col);
+}

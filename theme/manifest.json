@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.4.1",
+ "version": "4.4.2",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -1005,30 +1005,73 @@
      {
       "type": "stack",
       "height": 104,
+      "on": {
+       "line": {
+        "keyframes": {
+         "from": {
+          "scale": 1
+         },
+         "35%": {
+          "scale": 1.025
+         },
+         "to": {
+          "scale": 1
+         }
+        },
+        "duration": 320,
+        "easing": "ease"
+       }
+      },
       "blocks": [
        {
         "type": "image",
-        "image": "images/bubble.png",
+        "image": "images/bubble_body.png",
         "width": 328,
-        "height": 104
+        "height": 104,
+        "corner": 0,
+        "y": 10
+       },
+       {
+        "type": "shader",
+        "shader": "shaders/bubble.agsl",
+        "width": 328,
+        "height": 104,
+        "fallback": "#00000000",
+        "y": 10
+       },
+       {
+        "type": "image",
+        "image": "images/bubble_tab.png",
+        "width": 76,
+        "height": 24,
+        "corner": 0,
+        "x": -104,
+        "y": -37
+       },
+       {
+        "type": "text",
+        "text": "( humming… ♪ )",
+        "size": 13,
+        "weight": "bold",
+        "color": "#0B1737",
+        "align": "center",
+        "when": "!@lyrics",
+        "y": -1
        },
        {
         "type": "box",
-        "width": 320,
-        "height": 100,
-        "padding": 12,
+        "width": 300,
+        "height": 70,
+        "padding": 6,
         "corner": 0,
         "gap": 0,
         "action": "lyrics",
+        "y": -1,
         "blocks": [
-         {
-          "type": "space",
-          "size": 14
-         },
          {
           "type": "lyrics",
           "style": "custom",
-          "height": 62,
+          "height": 58,
           "size": 12,
           "color": "#8A86A0",
           "sung": "#0B1737",
@@ -1048,192 +1091,505 @@
     "height": 96,
     "blocks": [
      {
-      "type": "visualizer",
-      "style": "bars",
-      "count": 28,
-      "height": 46,
-      "color": "#FFFFFF",
-      "fill": 0.62,
-      "round": true,
-      "y": 25,
-      "when": "spheres"
-     },
-     {
-      "type": "visualizer",
-      "style": "bars",
-      "count": 28,
-      "height": 40,
-      "color": "#D7263D",
-      "fill": 0.62,
-      "round": true,
-      "y": 28,
-      "when": "spheres"
-     },
-     {
       "type": "image",
-      "image": "images/impact.png",
-      "width": 64,
-      "height": 64,
+      "image": "images/viz_glow.png",
+      "width": 78,
+      "height": 78,
+      "corner": 0,
       "x": -126,
-      "y": -14,
+      "y": -12,
       "when": "faces",
       "animate": {
        "keyframes": {
         "from": {
-         "scale": 0.75,
-         "opacity": 0
+         "opacity": 0.18,
+         "scale": 0.86
         },
-        "to": {
-         "scale": 1.45,
-         "opacity": 0.9
-        }
-       },
-       "clock": "bass"
-      }
-     },
-     {
-      "type": "image",
-      "image": "images/impact.png",
-      "width": 64,
-      "height": 64,
-      "x": -42,
-      "y": -14,
-      "when": "faces",
-      "animate": {
-       "keyframes": {
-        "from": {
-         "scale": 0.75,
-         "opacity": 0
-        },
-        "to": {
-         "scale": 1.45,
-         "opacity": 0.9
-        }
-       },
-       "clock": "mid"
-      }
-     },
-     {
-      "type": "image",
-      "image": "images/impact.png",
-      "width": 64,
-      "height": 64,
-      "x": 42,
-      "y": -14,
-      "when": "faces",
-      "animate": {
-       "keyframes": {
-        "from": {
-         "scale": 0.75,
-         "opacity": 0
-        },
-        "to": {
-         "scale": 1.45,
-         "opacity": 0.9
-        }
-       },
-       "clock": "level"
-      }
-     },
-     {
-      "type": "image",
-      "image": "images/impact.png",
-      "width": 64,
-      "height": 64,
-      "x": 126,
-      "y": -14,
-      "when": "faces",
-      "animate": {
-       "keyframes": {
-        "from": {
-         "scale": 0.75,
-         "opacity": 0
-        },
-        "to": {
-         "scale": 1.45,
-         "opacity": 0.9
-        }
-       },
-       "clock": "treble"
-      }
-     },
-     {
-      "type": "image",
-      "image": "images/leader1.png",
-      "width": 52,
-      "height": 52,
-      "x": -126,
-      "y": -14,
-      "when": "faces",
-      "animate": {
-       "keyframes": {
-        "from": {
-         "y": 0,
-         "scale": 1
-        },
-        "to": {
-         "y": -8,
-         "scale": 1.06
+        "100%": {
+         "opacity": 0.75,
+         "scale": 1.1
         }
        },
        "clock": "bass"
       },
-      "on": {
-       "beat": {
-        "keyframes": {
-         "from": {
-          "rotate": 0
-         },
-         "35%": {
-          "rotate": -9
-         },
-         "to": {
-          "rotate": 0
-         }
-        },
-        "duration": 300,
-        "easing": "back"
-       },
-       "song": {
-        "keyframes": {
-         "from": {
-          "scale": 0.6,
-          "opacity": 0
-         },
-         "to": {
-          "scale": 1,
-          "opacity": 1
-         }
-        },
-        "duration": 450,
-        "easing": "back"
-       }
-      },
-      "states": {
-       "@paused": {
-        "opacity": 0.85,
-        "scale": 0.94
-       }
-      },
-      "transition": 250
+      "transition": 300
      },
      {
       "type": "image",
-      "image": "images/leader2.png",
-      "width": 52,
-      "height": 52,
+      "image": "images/viz_glow.png",
+      "width": 78,
+      "height": 78,
+      "corner": 0,
       "x": -42,
-      "y": -14,
+      "y": -12,
       "when": "faces",
       "animate": {
        "keyframes": {
         "from": {
-         "y": 0,
-         "scale": 1
+         "opacity": 0.18,
+         "scale": 0.86
+        },
+        "75%": {
+         "opacity": 0.75,
+         "scale": 1.1
         },
         "to": {
-         "y": -8,
-         "scale": 1.06
+         "opacity": 0.75,
+         "scale": 1.1
+        }
+       },
+       "clock": "mid"
+      },
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_glow.png",
+      "width": 78,
+      "height": 78,
+      "corner": 0,
+      "x": 42,
+      "y": -12,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "opacity": 0.18,
+         "scale": 0.86
+        },
+        "80%": {
+         "opacity": 0.75,
+         "scale": 1.1
+        },
+        "to": {
+         "opacity": 0.75,
+         "scale": 1.1
+        }
+       },
+       "clock": "level"
+      },
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_glow.png",
+      "width": 78,
+      "height": 78,
+      "corner": 0,
+      "x": 126,
+      "y": -12,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "opacity": 0.18,
+         "scale": 0.86
+        },
+        "55%": {
+         "opacity": 0.75,
+         "scale": 1.1
+        },
+        "to": {
+         "opacity": 0.75,
+         "scale": 1.1
+        }
+       },
+       "clock": "treble"
+      },
+      "transition": 300
+     },
+     {
+      "type": "visualizer",
+      "style": "bars",
+      "count": 32,
+      "height": 34,
+      "color": "#E63D8BFF",
+      "fill": 0.5,
+      "round": true,
+      "y": 31,
+      "when": "spheres",
+      "states": {
+       "@paused": {
+        "opacity": 0.55
+       }
+      },
+      "transition": 300
+     },
+     {
+      "type": "visualizer",
+      "style": "bars",
+      "count": 32,
+      "height": 22,
+      "color": "#F4F8FF",
+      "fill": 0.2,
+      "round": true,
+      "y": 35.5,
+      "when": "spheres",
+      "states": {
+       "@paused": {
+        "opacity": 0.55
+       }
+      },
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 8,
+      "height": 8,
+      "corner": 0,
+      "x": -88,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": 4
+         },
+         "to": {
+          "y": -72,
+          "x": -2.0,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 2400,
+        "delay": 0,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 6,
+      "height": 6,
+      "corner": 0,
+      "x": -77,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": -3
+         },
+         "to": {
+          "y": -72,
+          "x": 1.5,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 3100,
+        "delay": 1300,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 10,
+      "height": 10,
+      "corner": 0,
+      "x": -3,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": 3
+         },
+         "to": {
+          "y": -72,
+          "x": -1.5,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 2800,
+        "delay": 700,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 6,
+      "height": 6,
+      "corner": 0,
+      "x": 6,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": -4
+         },
+         "to": {
+          "y": -72,
+          "x": 2.0,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 3300,
+        "delay": 2000,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 8,
+      "height": 8,
+      "corner": 0,
+      "x": 80,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": -4
+         },
+         "to": {
+          "y": -72,
+          "x": 2.0,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 2600,
+        "delay": 400,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_bubble.png",
+      "width": 6,
+      "height": 6,
+      "corner": 0,
+      "x": 90,
+      "y": 30,
+      "when": "spheres",
+      "animate": [
+       {
+        "keyframes": {
+         "from": {
+          "y": 0,
+          "x": 0,
+          "opacity": 0,
+          "scale": 0.5
+         },
+         "15%": {
+          "opacity": 1
+         },
+         "50%": {
+          "x": 3
+         },
+         "to": {
+          "y": -72,
+          "x": -1.5,
+          "opacity": 0,
+          "scale": 1.1
+         }
+        },
+        "duration": 3000,
+        "delay": 1700,
+        "easing": "linear",
+        "clock": "time"
+       },
+       {
+        "keyframes": {
+         "from": {
+          "opacity": 0
+         },
+         "45%": {
+          "opacity": 1
+         }
+        },
+        "clock": "level"
+       }
+      ]
+     },
+     {
+      "type": "image",
+      "image": "images/viz_shock.png",
+      "width": 70,
+      "height": 70,
+      "corner": 0,
+      "x": -126,
+      "y": -12,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "opacity": 0,
+         "scale": 0.85
+        },
+        "55%": {
+         "opacity": 0
+        },
+        "100%": {
+         "opacity": 0.9,
+         "scale": 1.12
+        }
+       },
+       "clock": "bass"
+      },
+      "on": {
+       "beat": {
+        "keyframes": {
+         "from": {
+          "scale": 0.9,
+          "rotate": 0
+         },
+         "to": {
+          "scale": 1.1,
+          "rotate": -8
+         }
+        },
+        "duration": 380,
+        "delay": 0,
+        "easing": "easeOut"
+       }
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/viz_shock.png",
+      "width": 70,
+      "height": 70,
+      "corner": 0,
+      "x": -42,
+      "y": -12,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "opacity": 0,
+         "scale": 0.85
+        },
+        "42%": {
+         "opacity": 0
+        },
+        "75%": {
+         "opacity": 0.9,
+         "scale": 1.12
         }
        },
        "clock": "mid"
@@ -1242,58 +1598,41 @@
        "beat": {
         "keyframes": {
          "from": {
+          "scale": 0.9,
           "rotate": 0
          },
-         "35%": {
-          "rotate": 9
-         },
          "to": {
-          "rotate": 0
+          "scale": 1.1,
+          "rotate": 8
          }
         },
-        "duration": 300,
-        "easing": "back"
-       },
-       "song": {
-        "keyframes": {
-         "from": {
-          "scale": 0.6,
-          "opacity": 0
-         },
-         "to": {
-          "scale": 1,
-          "opacity": 1
-         }
-        },
-        "duration": 450,
-        "easing": "back"
+        "duration": 380,
+        "delay": 70,
+        "easing": "easeOut"
        }
-      },
-      "states": {
-       "@paused": {
-        "opacity": 0.85,
-        "scale": 0.94
-       }
-      },
-      "transition": 250
+      }
      },
      {
       "type": "image",
-      "image": "images/leader3.png",
-      "width": 52,
-      "height": 52,
+      "image": "images/viz_shock.png",
+      "width": 70,
+      "height": 70,
+      "corner": 0,
       "x": 42,
-      "y": -14,
+      "y": -12,
       "when": "faces",
       "animate": {
        "keyframes": {
         "from": {
-         "y": 0,
-         "scale": 1
+         "opacity": 0,
+         "scale": 0.85
         },
-        "to": {
-         "y": -8,
-         "scale": 1.06
+        "46%": {
+         "opacity": 0
+        },
+        "80%": {
+         "opacity": 0.9,
+         "scale": 1.12
         }
        },
        "clock": "level"
@@ -1302,58 +1641,41 @@
        "beat": {
         "keyframes": {
          "from": {
+          "scale": 0.9,
           "rotate": 0
          },
-         "35%": {
-          "rotate": -9
-         },
          "to": {
-          "rotate": 0
+          "scale": 1.1,
+          "rotate": -8
          }
         },
-        "duration": 300,
-        "easing": "back"
-       },
-       "song": {
-        "keyframes": {
-         "from": {
-          "scale": 0.6,
-          "opacity": 0
-         },
-         "to": {
-          "scale": 1,
-          "opacity": 1
-         }
-        },
-        "duration": 450,
-        "easing": "back"
+        "duration": 380,
+        "delay": 140,
+        "easing": "easeOut"
        }
-      },
-      "states": {
-       "@paused": {
-        "opacity": 0.85,
-        "scale": 0.94
-       }
-      },
-      "transition": 250
+      }
      },
      {
       "type": "image",
-      "image": "images/leader4.png",
-      "width": 52,
-      "height": 52,
+      "image": "images/viz_shock.png",
+      "width": 70,
+      "height": 70,
+      "corner": 0,
       "x": 126,
-      "y": -14,
+      "y": -12,
       "when": "faces",
       "animate": {
        "keyframes": {
         "from": {
-         "y": 0,
-         "scale": 1
+         "opacity": 0,
+         "scale": 0.85
         },
-        "to": {
-         "y": -8,
-         "scale": 1.06
+        "30%": {
+         "opacity": 0
+        },
+        "55%": {
+         "opacity": 0.9,
+         "scale": 1.12
         }
        },
        "clock": "treble"
@@ -1362,40 +1684,327 @@
        "beat": {
         "keyframes": {
          "from": {
+          "scale": 0.9,
           "rotate": 0
-         },
-         "35%": {
-          "rotate": 9
          },
          "to": {
-          "rotate": 0
+          "scale": 1.1,
+          "rotate": 8
          }
         },
-        "duration": 300,
-        "easing": "back"
+        "duration": 380,
+        "delay": 210,
+        "easing": "easeOut"
+       }
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/viz_girl1.png",
+      "width": 60,
+      "height": 60,
+      "corner": 0,
+      "x": -126,
+      "y": -12,
+      "when": "faces",
+      "origin": "bottom",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "100%": {
+         "y": -5,
+         "scale": 1.05
+        }
+       },
+       "clock": "bass"
+      },
+      "on": {
+       "beat": {
+        "keyframes": {
+         "from": {
+          "scaleX": 1,
+          "scaleY": 1
+         },
+         "30%": {
+          "scaleX": 1.1,
+          "scaleY": 0.88
+         },
+         "65%": {
+          "scaleX": 0.96,
+          "scaleY": 1.06
+         },
+         "to": {
+          "scaleX": 1,
+          "scaleY": 1
+         }
+        },
+        "duration": 380,
+        "delay": 0,
+        "easing": "easeOut"
        },
        "song": {
         "keyframes": {
          "from": {
-          "scale": 0.6,
-          "opacity": 0
+          "scale": 0.5,
+          "opacity": 0,
+          "y": 10
          },
          "to": {
           "scale": 1,
-          "opacity": 1
+          "opacity": 1,
+          "y": 0
          }
         },
-        "duration": 450,
+        "duration": 520,
+        "delay": 40,
         "easing": "back"
        }
       },
       "states": {
        "@paused": {
-        "opacity": 0.85,
-        "scale": 0.94
+        "y": 3,
+        "scale": 0.94,
+        "opacity": 0.88
        }
       },
-      "transition": 250
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_girl2.png",
+      "width": 60,
+      "height": 60,
+      "corner": 0,
+      "x": -42,
+      "y": -12,
+      "when": "faces",
+      "origin": "bottom",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "75%": {
+         "y": -5,
+         "scale": 1.05
+        },
+        "to": {
+         "y": -5,
+         "scale": 1.05
+        }
+       },
+       "clock": "mid"
+      },
+      "on": {
+       "beat": {
+        "keyframes": {
+         "from": {
+          "scaleX": 1,
+          "scaleY": 1
+         },
+         "30%": {
+          "scaleX": 1.1,
+          "scaleY": 0.88
+         },
+         "65%": {
+          "scaleX": 0.96,
+          "scaleY": 1.06
+         },
+         "to": {
+          "scaleX": 1,
+          "scaleY": 1
+         }
+        },
+        "duration": 380,
+        "delay": 70,
+        "easing": "easeOut"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.5,
+          "opacity": 0,
+          "y": 10
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1,
+          "y": 0
+         }
+        },
+        "duration": 520,
+        "delay": 110,
+        "easing": "back"
+       }
+      },
+      "states": {
+       "@paused": {
+        "y": 3,
+        "scale": 0.94,
+        "opacity": 0.88
+       }
+      },
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_girl3.png",
+      "width": 60,
+      "height": 60,
+      "corner": 0,
+      "x": 42,
+      "y": -12,
+      "when": "faces",
+      "origin": "bottom",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "80%": {
+         "y": -5,
+         "scale": 1.05
+        },
+        "to": {
+         "y": -5,
+         "scale": 1.05
+        }
+       },
+       "clock": "level"
+      },
+      "on": {
+       "beat": {
+        "keyframes": {
+         "from": {
+          "scaleX": 1,
+          "scaleY": 1
+         },
+         "30%": {
+          "scaleX": 1.1,
+          "scaleY": 0.88
+         },
+         "65%": {
+          "scaleX": 0.96,
+          "scaleY": 1.06
+         },
+         "to": {
+          "scaleX": 1,
+          "scaleY": 1
+         }
+        },
+        "duration": 380,
+        "delay": 140,
+        "easing": "easeOut"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.5,
+          "opacity": 0,
+          "y": 10
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1,
+          "y": 0
+         }
+        },
+        "duration": 520,
+        "delay": 180,
+        "easing": "back"
+       }
+      },
+      "states": {
+       "@paused": {
+        "y": 3,
+        "scale": 0.94,
+        "opacity": 0.88
+       }
+      },
+      "transition": 300
+     },
+     {
+      "type": "image",
+      "image": "images/viz_girl4.png",
+      "width": 60,
+      "height": 60,
+      "corner": 0,
+      "x": 126,
+      "y": -12,
+      "when": "faces",
+      "origin": "bottom",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "55%": {
+         "y": -5,
+         "scale": 1.05
+        },
+        "to": {
+         "y": -5,
+         "scale": 1.05
+        }
+       },
+       "clock": "treble"
+      },
+      "on": {
+       "beat": {
+        "keyframes": {
+         "from": {
+          "scaleX": 1,
+          "scaleY": 1
+         },
+         "30%": {
+          "scaleX": 1.1,
+          "scaleY": 0.88
+         },
+         "65%": {
+          "scaleX": 0.96,
+          "scaleY": 1.06
+         },
+         "to": {
+          "scaleX": 1,
+          "scaleY": 1
+         }
+        },
+        "duration": 380,
+        "delay": 210,
+        "easing": "easeOut"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.5,
+          "opacity": 0,
+          "y": 10
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1,
+          "y": 0
+         }
+        },
+        "duration": 520,
+        "delay": 250,
+        "easing": "back"
+       }
+      },
+      "states": {
+       "@paused": {
+        "y": 3,
+        "scale": 0.94,
+        "opacity": 0.88
+       }
+      },
+      "transition": 300
      }
     ]
    },
