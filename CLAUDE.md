@@ -24,4 +24,4 @@ Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NE
 Not yet verified on the phone: the 4.4 "Leaders on Stage" visualizer (leaders.agsl compiled only by eye, previewed with a Python port).
 
 ## Rules for changes
-1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents, name `atarashii-gakko-vX.Y.zip`. 4. Say what could not be tested; the owner reports with screenshots.
+1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents as `old-versions/atarashii-gakko-vX.Y.zip` AND copy it over `atarashii-gakko.mochyymodule.zip` at the repo root (README's download link points there, never rename it); update the version in README's download heading. 4. Push to the work branch and fast-forward `main` (the link reads `main`). 5. Say what could not be tested; the owner reports with screenshots. A fix (no new feature) is X.Y.Z, not a new X.Y.
