@@ -1,0 +1,23 @@
+uniform float2 size;
+uniform float time;
+uniform float density;
+float4 ball(float2 p, float2 c, float r, float4 under) {
+  float2 n = (p - c) / r;
+  float len = length(n);
+  float a = 1.0 - smoothstep(0.96, 1.0, len);
+  if (a <= 0.0) return under;
+  float h = pow(clamp(1.0 - length(n - float2(-0.35, -0.4)), 0.0, 1.0), 2.0);
+  float3 col = mix(float3(0.02, 0.12, 0.5), float3(0.08, 0.4, 0.92), clamp(1.0 - len * len, 0.0, 1.0));
+  col = mix(col, float3(0.65, 0.88, 1.0), h);
+  return float4(col * a, a) + under * (1.0 - a);
+}
+half4 main(float2 p) {
+  float4 c = float4(0.0);
+  float u = size.x / 328.0;
+  for (int i = 0; i < 9; i++) {
+    float f = float(i);
+    float2 o = float2((f + 0.5) * size.x / 9.0 + sin(time * 0.7 + f * 2.0) * 10.0 * u, size.y * 0.5 + sin(time * (0.8 + 0.1 * f) + f * 1.9) * size.y * 0.36);
+    c = ball(p, o, (4.0 + mod(f * 3.0, 7.0)) * u, c);
+  }
+  return half4(c);
+}

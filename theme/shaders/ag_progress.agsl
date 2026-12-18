@@ -1,0 +1,72 @@
+// Progress bar with 2D Dekotora truck icon playhead
+uniform float2 size;
+uniform float time;
+uniform float density;
+uniform float progress;
+uniform float playing;
+
+float sdBox(float2 p, float2 c, float2 h) {
+    float2 q = abs(p - c) - h;
+    return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0);
+}
+
+half4 main(float2 p) {
+    float d = max(density, 1.0);
+    float cy = size.y * 0.66;
+    float x0 = 14.0 * d;
+    float x1 = size.x - 14.0 * d;
+    float nx = x0 + (x1 - x0) * clamp(progress, 0.0, 1.0);
+
+    float4 col = float4(0.0);
+
+    // Ahead dashed track
+    float dash = step(0.5, fract((p.x / d) / 8.0));
+    float ahead = (1.0 - smoothstep(0.8 * d, 1.4 * d, abs(p.y - cy))) * step(nx, p.x) * step(p.x, x1) * dash;
+    col = float4(float3(0.45, 0.58, 0.80) * ahead * 0.55, ahead * 0.55);
+
+    // Completed track (Seishun Cyan / White)
+    float done = (1.0 - smoothstep(1.8 * d, 2.5 * d, abs(p.y - cy))) * step(x0, p.x) * step(p.x, nx);
+    float3 trackCol = float3(0.22, 0.78, 0.98);
+    col = float4(trackCol * done, done) + col * (1.0 - done);
+
+    // 2D Dekotora Truck icon riding on (nx, cy)
+    float bounce = sin(time * 13.0 * playing) * 0.75 * d * playing;
+    float2 q = p - float2(nx, cy - 7.5 * d + bounce);
+
+    // Cargo box + Cab + Top visor + Bumper (2D flat icon silhouette)
+    float cargo  = 1.0 - smoothstep(-0.5, 0.5, sdBox(q, float2(-3.8 * d, -1.0 * d), float2(6.8 * d, 4.6 * d)));
+    float cab    = 1.0 - smoothstep(-0.5, 0.5, sdBox(q, float2(5.6 * d, 0.6 * d), float2(3.4 * d, 3.0 * d)));
+    float visor  = 1.0 - smoothstep(-0.5, 0.5, sdBox(q, float2(6.6 * d, -3.1 * d), float2(3.1 * d, 0.9 * d)));
+    float bumper = 1.0 - smoothstep(-0.5, 0.5, sdBox(q, float2(8.6 * d, 2.8 * d), float2(1.4 * d, 1.1 * d)));
+    float body   = max(max(cargo, cab), max(visor, bumper));
+
+    // Cab window cutout
+    float win = 1.0 - smoothstep(-0.4, 0.4, sdBox(q, float2(6.2 * d, -0.4 * d), float2(1.8 * d, 1.3 * d)));
+
+    // Decorative red armband LED stripe & roof lights
+    float stripe = 1.0 - smoothstep(-0.4, 0.4, sdBox(q, float2(-3.8 * d, -1.0 * d), float2(5.8 * d, 1.0 * d)));
+    float lights = 1.0 - smoothstep(-0.4, 0.4, sdBox(q, float2(-3.8 * d, -5.0 * d), float2(5.4 * d, 0.7 * d)));
+
+    // 2D Wheels
+    float w1 = 1.0 - smoothstep(1.7 * d, 2.3 * d, length(q - float2(-6.0 * d, 4.4 * d)));
+    float w2 = 1.0 - smoothstep(1.7 * d, 2.3 * d, length(q - float2(5.2 * d, 4.4 * d)));
+    float rim1 = 1.0 - smoothstep(0.6 * d, 1.0 * d, length(q - float2(-6.0 * d, 4.4 * d)));
+    float rim2 = 1.0 - smoothstep(0.6 * d, 1.0 * d, length(q - float2(5.2 * d, 4.4 * d)));
+    float wheels = max(w1, w2);
+    float rims = max(rim1, rim2);
+
+    float3 truckCol  = float3(0.96, 0.98, 1.0);
+    float3 winCol    = float3(0.08, 0.16, 0.30);
+    float3 accentCol = float3(0.92, 0.15, 0.26); // Red armband accent
+    float3 goldCol   = float3(1.0, 0.84, 0.20);
+    float3 tireCol   = float3(0.06, 0.09, 0.16);
+
+    col = float4(truckCol * body, body) + col * (1.0 - body);
+    col = float4(winCol * win, win) + col * (1.0 - win);
+    col = float4(accentCol * stripe, stripe) + col * (1.0 - stripe);
+    col = float4(goldCol * lights, lights) + col * (1.0 - lights);
+    col = float4(tireCol * wheels, wheels) + col * (1.0 - wheels);
+    col = float4(truckCol * rims, rims) + col * (1.0 - rims);
+
+    return half4(col);
+}

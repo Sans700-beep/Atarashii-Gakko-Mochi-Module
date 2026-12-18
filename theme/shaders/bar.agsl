@@ -1,0 +1,20 @@
+uniform float2 size;
+uniform float time;
+uniform float density;
+uniform float4 pill;
+uniform float pillShown;
+float box(float2 p, float2 h, float r) {
+  float2 q = abs(p) - h + r;
+  return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r;
+}
+half4 main(float2 p) {
+  float d = max(density, 1.0);
+  float a = 1.0 - smoothstep(-1.0, 1.0, box(p - size * 0.5, size * 0.5, 16.0 * d));
+  float3 col = float3(0.043, 0.09, 0.216);
+  if (p.y < 4.0 * d) col = float3(0.843, 0.149, 0.239);
+  float2 c = (pill.xy + pill.zw) * 0.5;
+  float r = 22.0 * d * (1.0 + 0.05 * sin(time * 3.0));
+  float b = (1.0 - smoothstep(r - 1.0, r + 1.0, length(p - c))) * pillShown;
+  col = mix(col, float3(1.0, 1.0, 1.0), b);
+  return half4(col * a, a);
+}

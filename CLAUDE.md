@@ -1,0 +1,27 @@
+# Project: Atarashii Gakko theme (Mochy module) — v4.2, author "Sans700"
+
+Fan theme for a music app. Folder `theme/` is the module: zip its CONTENTS (manifest.json at the zip root) to ship.
+`reference/` has the manifests of two good themes (Ki Ni Natteru, Hatsune Miku) — use them as the schema docs; there is no official documentation.
+`tools/` are the old Python generators (reference only, paths are stale). `assets/` has the 4 cut-out portraits (PNG, transparent).
+Owner chats in Spanish and tests on his phone, sending screenshots. Reply in Spanish, keep answers short, English inside the theme.
+
+## Design
+Navy #0B1737, uniform white #FFFFFF, armband red #D7263D, blue spheres. Hand-drawn icons (collar, round glasses, school bag, armband, laurel ring). Everything in the theme is in English. Never write the owner's real name anywhere (author is Sans700). Artwork belongs to its creators; keep it a non-commercial fan theme and credit artists when known.
+
+## Schema facts verified on the owner's phone
+- Actions that work: close, editPlayer, like, lyrics, next, playPause, previous, queue, repeat, shuffle, songInfo, details (the last two open the native song box). `options` opens the account options. `songMenu` and `menu` do NOT work.
+- Buttons: {"type":"button","action":"shuffle|repeat","size":30,...} — the app draws the icon and state.
+- Own sheets: top-level `sheets`, opened with "openSheet"; chips use box + "set":{key,value} + "when":"key=value" / "key!=value"; toggles use "toggle". Sheets do NOT scroll — keep them short.
+- Settings types seen: select, slider, toggle. No image picker, no carousel block (slideshow is faked with looping opacity keyframes).
+- Shader uniforms are auto-provided (never declared in the manifest): size, time, density, bass, level, playing, pill, pillShown. AGSL.
+- Image `animate` works in the player but NOT in pages (home) — use shaders for animation there.
+- The player vertically centres content: making a block taller pushes everything up. Offset visuals with "y" instead of changing heights.
+- Video: {"type":"cover","aspect":"16:9","size":1,"media":"video"} inside a `view=video` column.
+- Page backgrounds are cropped to the phone aspect (1080x2400): compose wallpapers at that size.
+
+## Current state (4.2)
+Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), wave visualizer (balls on a line) with 4 portrait spheres, options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
+Not yet verified on the phone: the latest wave visualizer (balls.agsl) and the portrait sphere positions (y=78 on the wave line).
+
+## Rules for changes
+1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents, name `atarashii-gakko-vX.Y.zip`. 4. Say what could not be tested; the owner reports with screenshots.
