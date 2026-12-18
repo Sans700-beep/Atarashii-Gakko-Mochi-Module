@@ -40,3 +40,22 @@ for i in range(1, 5):
     out.paste(src, (off, off), m)
     out.resize((S, S), Image.LANCZOS).save(f"theme/images/leader{i}.png", optimize=True)
     print("leader", i)
+
+# impact ring for the 4.4.1 visualizer: a white ring with manga-style shock ticks around it
+import math
+big = 240 * 4
+ring = Image.new("RGBA", (big, big), (0, 0, 0, 0))
+dr = ImageDraw.Draw(ring)
+c = big / 2
+r = big * 0.36
+dr.ellipse((c - r, c - r, c + r, c + r), outline=(255, 255, 255, 255), width=int(big * 0.022))
+for k in range(16):
+    a = k * math.tau / 16 + (0.1 if k % 2 else 0)
+    r0, r1 = big * 0.41, big * (0.49 if k % 2 else 0.46)
+    w = big * 0.018
+    p = [(c + math.cos(a) * r0 + math.cos(a + math.pi / 2) * w, c + math.sin(a) * r0 + math.sin(a + math.pi / 2) * w),
+         (c + math.cos(a) * r0 - math.cos(a + math.pi / 2) * w, c + math.sin(a) * r0 - math.sin(a + math.pi / 2) * w),
+         (c + math.cos(a) * r1, c + math.sin(a) * r1)]
+    dr.polygon(p, fill=(255, 255, 255, 255))
+ring.resize((240, 240), Image.LANCZOS).save("theme/images/impact.png", optimize=True)
+print("impact ring")

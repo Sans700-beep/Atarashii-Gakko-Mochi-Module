@@ -19,9 +19,9 @@ Navy #0B1737, uniform white #FFFFFF, armband red #D7263D, blue spheres. Hand-dra
 - Video: {"type":"cover","aspect":"16:9","size":1,"media":"video"} inside a `view=video` column.
 - Page backgrounds are cropped to the phone aspect (1080x2400): compose wallpapers at that size.
 
-## Current state (4.4)
-Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), "Leaders on Stage" visualizer (shaders/leaders.agsl + images/leader1-4.png badges from tools/make_leader_badges.py; girls move with clock bass/mid/level/treble), options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
-Not yet verified on the phone: the 4.4 "Leaders on Stage" visualizer (leaders.agsl compiled only by eye, previewed with a Python port).
+## Current state (4.4.1)
+Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), visualizer = two native "visualizer" bars blocks (white behind, red on top = white tips; real spectrum) + images/impact.png rings + images/leader1-4.png badges (tools/make_leader_badges.py), all driven by clock bass/mid/level/treble. Shaders only get 4 audio numbers (no spectrum): use the native visualizer for anything spectrum-like, options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
+Not yet verified on the phone: the 4.4.1 bars visualizer.
 
 ## Rules for changes
 1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents as `old-versions/atarashii-gakko-vX.Y.zip` AND copy it over `atarashii-gakko.mochyymodule.zip` at the repo root (README's download link points there, never rename it); update the version in README's download heading. 4. Push to the work branch and fast-forward `main` (the link reads `main`). 5. Say what could not be tested; the owner reports with screenshots. A fix (no new feature) is X.Y.Z, not a new X.Y.

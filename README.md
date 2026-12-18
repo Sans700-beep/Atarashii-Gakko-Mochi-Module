@@ -2,7 +2,7 @@
 
 Fan-made theme for the Mochy music app. Author: **Sans700**.
 
-## ⬇️ [Download the latest version (v4.4)](https://github.com/Sans700-beep/Atarashii-Gakko-Mochi-Module/raw/main/atarashii-gakko.mochyymodule.zip)
+## ⬇️ [Download the latest version (v4.4.1)](https://github.com/Sans700-beep/Atarashii-Gakko-Mochi-Module/raw/main/atarashii-gakko.mochyymodule.zip)
 
 This link always downloads the newest version.
 

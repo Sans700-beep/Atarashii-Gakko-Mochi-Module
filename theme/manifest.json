@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.4",
+ "version": "4.4.1",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -1048,19 +1048,122 @@
     "height": 96,
     "blocks": [
      {
-      "type": "shader",
-      "shader": "shaders/leaders.agsl",
-      "height": 96,
-      "fallback": "#00000000",
+      "type": "visualizer",
+      "style": "bars",
+      "count": 28,
+      "height": 46,
+      "color": "#FFFFFF",
+      "fill": 0.62,
+      "round": true,
+      "y": 25,
+      "when": "spheres"
+     },
+     {
+      "type": "visualizer",
+      "style": "bars",
+      "count": 28,
+      "height": 40,
+      "color": "#D7263D",
+      "fill": 0.62,
+      "round": true,
+      "y": 28,
       "when": "spheres"
      },
      {
       "type": "image",
-      "image": "images/leader1.png",
+      "image": "images/impact.png",
       "width": 64,
       "height": 64,
       "x": -126,
-      "y": 4,
+      "y": -14,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "scale": 0.75,
+         "opacity": 0
+        },
+        "to": {
+         "scale": 1.45,
+         "opacity": 0.9
+        }
+       },
+       "clock": "bass"
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/impact.png",
+      "width": 64,
+      "height": 64,
+      "x": -42,
+      "y": -14,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "scale": 0.75,
+         "opacity": 0
+        },
+        "to": {
+         "scale": 1.45,
+         "opacity": 0.9
+        }
+       },
+       "clock": "mid"
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/impact.png",
+      "width": 64,
+      "height": 64,
+      "x": 42,
+      "y": -14,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "scale": 0.75,
+         "opacity": 0
+        },
+        "to": {
+         "scale": 1.45,
+         "opacity": 0.9
+        }
+       },
+       "clock": "level"
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/impact.png",
+      "width": 64,
+      "height": 64,
+      "x": 126,
+      "y": -14,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "scale": 0.75,
+         "opacity": 0
+        },
+        "to": {
+         "scale": 1.45,
+         "opacity": 0.9
+        }
+       },
+       "clock": "treble"
+      }
+     },
+     {
+      "type": "image",
+      "image": "images/leader1.png",
+      "width": 52,
+      "height": 52,
+      "x": -126,
+      "y": -14,
       "when": "faces",
       "animate": {
        "keyframes": {
@@ -1069,7 +1172,7 @@
          "scale": 1
         },
         "to": {
-         "y": -14,
+         "y": -8,
          "scale": 1.06
         }
        },
@@ -1117,10 +1220,10 @@
      {
       "type": "image",
       "image": "images/leader2.png",
-      "width": 64,
-      "height": 64,
+      "width": 52,
+      "height": 52,
       "x": -42,
-      "y": 4,
+      "y": -14,
       "when": "faces",
       "animate": {
        "keyframes": {
@@ -1129,7 +1232,7 @@
          "scale": 1
         },
         "to": {
-         "y": -14,
+         "y": -8,
          "scale": 1.06
         }
        },
@@ -1177,10 +1280,10 @@
      {
       "type": "image",
       "image": "images/leader3.png",
-      "width": 64,
-      "height": 64,
+      "width": 52,
+      "height": 52,
       "x": 42,
-      "y": 4,
+      "y": -14,
       "when": "faces",
       "animate": {
        "keyframes": {
@@ -1189,7 +1292,7 @@
          "scale": 1
         },
         "to": {
-         "y": -14,
+         "y": -8,
          "scale": 1.06
         }
        },
@@ -1237,10 +1340,10 @@
      {
       "type": "image",
       "image": "images/leader4.png",
-      "width": 64,
-      "height": 64,
+      "width": 52,
+      "height": 52,
       "x": 126,
-      "y": 4,
+      "y": -14,
       "when": "faces",
       "animate": {
        "keyframes": {
@@ -1249,7 +1352,7 @@
          "scale": 1
         },
         "to": {
-         "y": -14,
+         "y": -8,
          "scale": 1.06
         }
        },
