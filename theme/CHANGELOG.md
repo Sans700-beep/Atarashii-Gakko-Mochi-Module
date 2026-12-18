@@ -1,3 +1,7 @@
+# 4.4.3 (Sans700) - fix
+- New player layout: the Blue Sphere Stage visualizer sits at the top, artwork (and disc/video views) 20% smaller below it.
+- Lyrics are now a compact manga panel: one girl in a blue sphere (a different one every 5 seconds) with a speech bubble.
+
 # 4.4.2 (Sans700) - fix
 - Visualizer "Blue Sphere Stage": the girls inside glossy blue spheres like the album art, over real spectrum bars; spheres glow and bob with the music, squash in a wave on each beat, manga impact rings on big hits, rising bubbles when it's loud.
 - Lyrics box is now a manga speech bubble: its tail moves to the girl who "sings" every two lyric lines, all four tails on every fifth turn, and a thought bubble ("humming") when there are no synced lyrics.
