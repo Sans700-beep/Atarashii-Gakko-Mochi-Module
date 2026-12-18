@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.3.1",
+ "version": "4.4",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -1049,183 +1049,250 @@
     "blocks": [
      {
       "type": "shader",
-      "shader": "shaders/balls.agsl",
-      "height": 150,
+      "shader": "shaders/leaders.agsl",
+      "height": 96,
       "fallback": "#00000000",
-      "when": "spheres",
-      "y": 24
+      "when": "spheres"
      },
      {
       "type": "image",
-      "image": "images/ball1.png",
-      "width": 68,
-      "height": 68,
+      "image": "images/leader1.png",
+      "width": 64,
+      "height": 64,
       "x": -126,
-      "y": 48,
+      "y": 4,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "to": {
+         "y": -14,
+         "scale": 1.06
+        }
+       },
+       "clock": "bass"
+      },
       "on": {
        "beat": {
         "keyframes": {
          "from": {
-          "scale": 1
+          "rotate": 0
          },
-         "40%": {
-          "scale": 1.18
+         "35%": {
+          "rotate": -9
          },
          "to": {
-          "scale": 1
+          "rotate": 0
          }
         },
-        "duration": 280,
-        "easing": "smooth"
+        "duration": 300,
+        "easing": "back"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.6,
+          "opacity": 0
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1
+         }
+        },
+        "duration": 450,
+        "easing": "back"
        }
       },
-      "animate": {
-       "keyframes": {
-        "from": {
-         "y": -5
-        },
-        "50%": {
-         "y": 5
-        },
-        "to": {
-         "y": -5
-        }
-       },
-       "duration": 2600,
-       "easing": "smooth",
-       "clock": "time",
-       "repeat": "loop"
+      "states": {
+       "@paused": {
+        "opacity": 0.85,
+        "scale": 0.94
+       }
       },
-      "when": "faces"
+      "transition": 250
      },
      {
       "type": "image",
-      "image": "images/ball2.png",
-      "width": 60,
-      "height": 60,
+      "image": "images/leader2.png",
+      "width": 64,
+      "height": 64,
       "x": -42,
-      "y": 48,
+      "y": 4,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "to": {
+         "y": -14,
+         "scale": 1.06
+        }
+       },
+       "clock": "mid"
+      },
       "on": {
        "beat": {
         "keyframes": {
          "from": {
-          "scale": 1
+          "rotate": 0
          },
-         "40%": {
-          "scale": 1.18
+         "35%": {
+          "rotate": 9
          },
          "to": {
-          "scale": 1
+          "rotate": 0
          }
         },
-        "duration": 280,
-        "easing": "smooth"
+        "duration": 300,
+        "easing": "back"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.6,
+          "opacity": 0
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1
+         }
+        },
+        "duration": 450,
+        "easing": "back"
        }
       },
-      "animate": {
-       "keyframes": {
-        "from": {
-         "y": -6
-        },
-        "50%": {
-         "y": 6
-        },
-        "to": {
-         "y": -6
-        }
-       },
-       "duration": 3300,
-       "easing": "smooth",
-       "clock": "time",
-       "repeat": "loop"
+      "states": {
+       "@paused": {
+        "opacity": 0.85,
+        "scale": 0.94
+       }
       },
-      "when": "faces"
+      "transition": 250
      },
      {
       "type": "image",
-      "image": "images/ball3.png",
-      "width": 74,
-      "height": 74,
+      "image": "images/leader3.png",
+      "width": 64,
+      "height": 64,
       "x": 42,
-      "y": 48,
+      "y": 4,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "to": {
+         "y": -14,
+         "scale": 1.06
+        }
+       },
+       "clock": "level"
+      },
       "on": {
        "beat": {
         "keyframes": {
          "from": {
-          "scale": 1
+          "rotate": 0
          },
-         "40%": {
-          "scale": 1.18
+         "35%": {
+          "rotate": -9
          },
          "to": {
-          "scale": 1
+          "rotate": 0
          }
         },
-        "duration": 280,
-        "easing": "smooth"
+        "duration": 300,
+        "easing": "back"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.6,
+          "opacity": 0
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1
+         }
+        },
+        "duration": 450,
+        "easing": "back"
        }
       },
-      "animate": {
-       "keyframes": {
-        "from": {
-         "y": -4
-        },
-        "50%": {
-         "y": 4
-        },
-        "to": {
-         "y": -4
-        }
-       },
-       "duration": 2900,
-       "easing": "smooth",
-       "clock": "time",
-       "repeat": "loop"
+      "states": {
+       "@paused": {
+        "opacity": 0.85,
+        "scale": 0.94
+       }
       },
-      "when": "faces"
+      "transition": 250
      },
      {
       "type": "image",
-      "image": "images/ball4.png",
+      "image": "images/leader4.png",
       "width": 64,
       "height": 64,
       "x": 126,
-      "y": 48,
+      "y": 4,
+      "when": "faces",
+      "animate": {
+       "keyframes": {
+        "from": {
+         "y": 0,
+         "scale": 1
+        },
+        "to": {
+         "y": -14,
+         "scale": 1.06
+        }
+       },
+       "clock": "treble"
+      },
       "on": {
        "beat": {
         "keyframes": {
          "from": {
-          "scale": 1
+          "rotate": 0
          },
-         "40%": {
-          "scale": 1.18
+         "35%": {
+          "rotate": 9
          },
          "to": {
-          "scale": 1
+          "rotate": 0
          }
         },
-        "duration": 280,
-        "easing": "smooth"
+        "duration": 300,
+        "easing": "back"
+       },
+       "song": {
+        "keyframes": {
+         "from": {
+          "scale": 0.6,
+          "opacity": 0
+         },
+         "to": {
+          "scale": 1,
+          "opacity": 1
+         }
+        },
+        "duration": 450,
+        "easing": "back"
        }
       },
-      "animate": {
-       "keyframes": {
-        "from": {
-         "y": -6
-        },
-        "50%": {
-         "y": 6
-        },
-        "to": {
-         "y": -6
-        }
-       },
-       "duration": 3700,
-       "easing": "smooth",
-       "clock": "time",
-       "repeat": "loop"
+      "states": {
+       "@paused": {
+        "opacity": 0.85,
+        "scale": 0.94
+       }
       },
-      "when": "faces"
+      "transition": 250
      }
     ]
    },

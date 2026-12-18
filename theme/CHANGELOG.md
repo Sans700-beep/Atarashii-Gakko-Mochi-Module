@@ -1,3 +1,8 @@
+# 4.4 (Sans700)
+- New audio visualizer "Leaders on Stage": the four girls as sailor-uniform badges, each one dancing to a different part of the song (bass, mids, volume, treble) and tilting on every beat.
+- Behind them: the red armband ribbon waves with the bass, three sailor-collar stripes ripple with the mids and treble, blue-sphere equalizer columns light up between the girls, and spotlight rays open on heavy bass.
+- The visualizer now fits inside its area instead of being cut off at the bottom of the screen.
+
 # 4.3.1 (Sans700) - fix
 - Player: audio visualizer and portrait spheres moved 30dp up.
 - Cleanup: removed the duplicated player copy and leftover empty code; deleted 7 unused images.

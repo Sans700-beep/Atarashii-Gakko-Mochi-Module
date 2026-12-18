@@ -1,6 +1,6 @@
 # Atarashii Gakko! — Mochy module
 
-Fan-made theme/module for the Mochy music app. Author: **Sans700**. Current version: 4.3.1.
+Fan-made theme/module for the Mochy music app. Author: **Sans700**. Current version: 4.4.
 
 - `theme/` — the module source (zip its contents, with `manifest.json` at the root, to install).
 - `reference/` — manifests of reference themes used to infer the schema.

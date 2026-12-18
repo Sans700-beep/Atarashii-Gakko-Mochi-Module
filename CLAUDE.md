@@ -19,9 +19,9 @@ Navy #0B1737, uniform white #FFFFFF, armband red #D7263D, blue spheres. Hand-dra
 - Video: {"type":"cover","aspect":"16:9","size":1,"media":"video"} inside a `view=video` column.
 - Page backgrounds are cropped to the phone aspect (1080x2400): compose wallpapers at that size.
 
-## Current state (4.3.1)
-Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), wave visualizer (balls on a line) with 4 portrait spheres, options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
-Not yet verified on the phone: the latest wave visualizer (balls.agsl) and the portrait sphere positions (y=48 on the wave line, shader y=24, moved up in 4.3.1).
+## Current state (4.4)
+Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), "Leaders on Stage" visualizer (shaders/leaders.agsl + images/leader1-4.png badges from tools/make_leader_badges.py; girls move with clock bass/mid/level/treble), options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
+Not yet verified on the phone: the 4.4 "Leaders on Stage" visualizer (leaders.agsl compiled only by eye, previewed with a Python port).
 
 ## Rules for changes
 1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents, name `atarashii-gakko-vX.Y.zip`. 4. Say what could not be tested; the owner reports with screenshots.

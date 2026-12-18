@@ -1,0 +1,90 @@
+// Leaders on Stage: the audio visualizer behind the four portrait badges.
+// Red armband ribbon (bass), three sailor-collar stripes (mid/treble),
+// blue-sphere equalizer columns between the girls, spotlight rays on loud bass.
+// Units: 1 = 1dp of the 328-wide design; the girls sit at x = -126, -42, 42, 126.
+uniform float2 size;
+uniform float time;
+uniform float density;
+uniform float bass;
+uniform float mid;
+uniform float treble;
+uniform float level;
+uniform float playing;
+
+float4 over(float4 top, float4 under) { return top + under * (1.0 - top.a); }
+
+float4 sphere(float2 q, float r, float lit) {
+  float len = length(q) / r;
+  float a = 1.0 - smoothstep(0.82, 1.0, len);
+  if (a <= 0.0) return float4(0.0);
+  float h = pow(clamp(1.0 - length(q / r - float2(-0.35, -0.4)), 0.0, 1.0), 2.0);
+  float3 off = float3(0.10, 0.17, 0.36);
+  float3 on = mix(float3(0.05, 0.32, 0.90), float3(0.75, 0.92, 1.0), h);
+  float3 col = mix(off, on, lit);
+  return float4(col * a, a);
+}
+
+// the ribbon's centre line at x: a long swell from the bass and a quick ripple from the mids
+float wave(float x, float t, float b, float m) {
+  return sin(x * 0.032 + t * 2.1) * (1.5 + 7.0 * b) + sin(x * 0.11 - t * 3.7) * (0.6 + 3.0 * m);
+}
+
+half4 main(float2 p) {
+  float u = size.x / 328.0;
+  float x = (p.x - size.x * 0.5) / u;
+  float y = p.y / u;
+  float H = size.y / u;
+  float on = clamp(playing, 0.0, 1.0);
+  float b = clamp(bass, 0.0, 1.0) * on;
+  float m = clamp(mid, 0.0, 1.0) * on;
+  float tr = clamp(treble, 0.0, 1.0) * on;
+  float lv = clamp(level, 0.0, 1.0) * on;
+  float t = time;
+  float4 c = float4(0.0);
+
+  // spotlight rays from below the stage, only on loud bass
+  float2 src = float2(0.0, H + 60.0);
+  float ang = atan(x - src.x, src.y - y);
+  float rays = smoothstep(0.55, 1.0, sin(ang * 14.0 + t * 0.6));
+  float fade = clamp(1.0 - (src.y - y) / (H + 60.0), 0.0, 1.0);
+  float ra = rays * smoothstep(0.35, 0.9, b) * 0.22 * (0.3 + fade);
+  c = over(float4(float3(1.0) * ra, ra), c);
+
+  float base = H * 0.72;
+  float w = wave(x, t, b, m);
+
+  // three sailor-collar stripes above the ribbon, each a little behind the one below it
+  for (int k = 0; k < 3; k++) {
+    float fk = float(k);
+    float sy = base - 11.0 - fk * 5.0 + wave(x - fk * 18.0, t - fk * 0.12, b * 0.6, m + tr * 0.8);
+    float d = abs(y - sy);
+    float sa = (1.0 - smoothstep(0.7, 1.4, d)) * (0.55 + 0.45 * on);
+    c = over(float4(float3(1.0) * sa, sa), c);
+  }
+
+  // the red armband ribbon with darker edges and a white stitch line
+  float hw = 5.5 + 3.5 * b;
+  float d = abs(y - (base + w));
+  float ribbon = 1.0 - smoothstep(hw - 0.8, hw + 0.8, d);
+  float edge = smoothstep(hw - 2.2, hw - 1.2, d);
+  float3 red = mix(float3(0.843, 0.149, 0.239), float3(0.55, 0.06, 0.13), edge);
+  float stitch = (1.0 - smoothstep(0.35, 0.9, d)) * step(0.5, fract(x / 6.0 - t * 0.8));
+  red = mix(red, float3(1.0), stitch * 0.8);
+  c = over(float4(red * ribbon, ribbon), c);
+
+  // blue-sphere equalizer columns in the gaps between the girls: bass, level, mid
+  for (int j = 0; j < 3; j++) {
+    float fj = float(j);
+    float cx = -84.0 + fj * 84.0;
+    float e = j == 0 ? b : (j == 1 ? lv : m);
+    float top = base + wave(cx, t, b, m) - hw - 6.0;
+    for (int n = 0; n < 5; n++) {
+      float fn = float(n);
+      float lit = smoothstep(fn / 5.0, fn / 5.0 + 0.12, e * 1.15);
+      float2 q = float2(x - cx, y - (top - fn * 9.5));
+      float4 s = sphere(q, 4.2 + 0.5 * lit, lit);
+      c = over(s, c);
+    }
+  }
+  return half4(c);
+}
