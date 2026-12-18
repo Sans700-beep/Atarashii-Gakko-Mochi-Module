@@ -16,12 +16,13 @@ Navy #0B1737, uniform white #FFFFFF, armband red #D7263D, blue spheres. Hand-dra
 - Shader uniforms are auto-provided (never declared in the manifest). Player: size, time, density, progress, bass, level, playing... Pages: only size, time, density, touch, pressed, accent. Bar: adds pill, pillShown. AGSL.
 - In pages (home) only type-specific keys work: image = image/height/corner/when; no animate, x, y, opacity. `customise.settings` is a list of setting keys; sliders must be in top-level settings.
 - The player vertically centres content: making a block taller pushes everything up. Offset visuals with "y" instead of changing heights.
+- When the player is taller than the screen (owner's phone: ~800dp minus insets), the LAST blocks get squeezed: a stack gets less height and its children are clamped/cropped to it. Keep the total height within budget (4.5.1 is at the limit); a child taller than its stack is clamped too.
 - Video: {"type":"cover","aspect":"16:9","size":1,"media":"video"} inside a `view=video` column.
 - Page backgrounds are cropped to the phone aspect (1080x2400): compose wallpapers at that size.
 
-## Current state (4.5)
+## Current state (4.5.1)
 Player views (art/disc/video/lyrics), 8 artworks + slideshow, shuffle/repeat, NEXT side tab, title card opens song box (songInfo), player order: header, visualizer "Blue Sphere Stage" (player.blocks[2]; native bars + images/viz_*.png from tools/make_viz.py), views (art/disc/video at 80% size), title card, progress, controls, lyric panel (player.blocks[14], view=art: viz_girl1-4 cycling every 5 s via looping opacity keyframes + images/lyric_bubble.png oval from tools/make_lyric_panel.py + custom lyrics boxed in the ellipse's inscribed rectangle: anchor/gap/past/next opacity 0 so only the sung line shows). Font: regular Poppins, bold Bangers (OFL) — one font per theme, so every bold text is Bangers. Shaders only get 4 audio numbers (no spectrum): use the native visualizer for anything spectrum-like, options sheet, home with shader-animated spheres (shaders/hb0..hb4.agsl: 92x92 1-bit portraits), library, bar, mini player, CHANGELOG.md.
-Not yet verified on the phone: 4.5 round lyric bubble (text fit, single-line display) and Bangers as the bold font.
+Not yet verified on the phone: 4.5.1 oval bubble at full height, the dancing lyric girls.
 
 ## Rules for changes
 1. Edit the manifest/shaders directly (python json for big edits). 2. Bump version + add to CHANGELOG.md (that is the "commit"). 3. Zip contents as `old-versions/atarashii-gakko-vX.Y.zip` AND copy it over `atarashii-gakko.mochyymodule.zip` at the repo root (README's download link points there, never rename it); update the version in README's download heading. 4. Push to the work branch and fast-forward `main` (the link reads `main`). 5. Say what could not be tested; the owner reports with screenshots. A fix (no new feature) is X.Y.Z, not a new X.Y.

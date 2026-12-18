@@ -1,3 +1,8 @@
+# 4.5.1 (Sans700) - fix
+- The lyric bubble now shows as a full oval (the player was too tall, so the app was squashing it into a strip); red shadow removed.
+- Artwork view a bit smaller and tighter spacing to make room.
+- The girl next to the lyrics now dances: sways and hops to the music, pops on every beat, stops when paused.
+
 # 4.5 (Sans700)
 - Lyrics in a big round manga speech bubble; only the line being sung shows, wrapped to fit inside the bubble.
 - Manga lettering: the bold font is now Bangers (lyrics, song title, buttons' bold text). Bangers by Vernon Adams, SIL Open Font License (fonts/OFL-Bangers.txt).
