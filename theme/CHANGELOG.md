@@ -1,3 +1,6 @@
+# 4.4 (Sans700)
+- Player: audio visualizer and portrait spheres moved 30dp up.
+
 # 4.3 (Sans700)
 - Home: Slideshow option now shows one artwork (pages can't animate images; the slideshow still plays in the player).
 - New "Player size" slider (0.8-1.1) in Options; the player's Options panel now lists its settings.

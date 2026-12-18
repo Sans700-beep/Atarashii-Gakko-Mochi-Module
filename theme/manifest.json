@@ -1,7 +1,7 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.3",
+ "version": "4.4",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
@@ -1103,7 +1103,7 @@
       "fallback": "#00000000",
       "uniforms": {},
       "when": "spheres",
-      "y": 54
+      "y": 24
      },
      {
       "type": "image",
@@ -1111,7 +1111,7 @@
       "width": 68,
       "height": 68,
       "x": -126,
-      "y": 78,
+      "y": 48,
       "on": {
        "beat": {
         "keyframes": {
@@ -1154,7 +1154,7 @@
       "width": 60,
       "height": 60,
       "x": -42,
-      "y": 78,
+      "y": 48,
       "on": {
        "beat": {
         "keyframes": {
@@ -1197,7 +1197,7 @@
       "width": 74,
       "height": 74,
       "x": 42,
-      "y": 78,
+      "y": 48,
       "on": {
        "beat": {
         "keyframes": {
@@ -1240,7 +1240,7 @@
       "width": 64,
       "height": 64,
       "x": 126,
-      "y": 78,
+      "y": 48,
       "on": {
        "beat": {
         "keyframes": {
@@ -2437,7 +2437,7 @@
        "fallback": "#00000000",
        "uniforms": {},
        "when": "spheres",
-       "y": 54
+       "y": 24
       },
       {
        "type": "image",
@@ -2445,7 +2445,7 @@
        "width": 68,
        "height": 68,
        "x": -126,
-       "y": 78,
+       "y": 48,
        "on": {
         "beat": {
          "keyframes": {
@@ -2488,7 +2488,7 @@
        "width": 60,
        "height": 60,
        "x": -42,
-       "y": 78,
+       "y": 48,
        "on": {
         "beat": {
          "keyframes": {
@@ -2531,7 +2531,7 @@
        "width": 74,
        "height": 74,
        "x": 42,
-       "y": 78,
+       "y": 48,
        "on": {
         "beat": {
          "keyframes": {
@@ -2574,7 +2574,7 @@
        "width": 64,
        "height": 64,
        "x": 126,
-       "y": 78,
+       "y": 48,
        "on": {
         "beat": {
          "keyframes": {
