@@ -1,14 +1,14 @@
 {
  "id": "atarashii-gakko",
  "name": "Atarashii Gakko",
- "version": "4.4.3",
+ "version": "4.5",
  "author": "Sans700",
  "description": "Sailor navy, uniform white and armband red. Illustration panel, animated blue spheres, matching home, library, nav bar and mini player. Unofficial fan theme; artwork belongs to its creators (portraits by @nørdude).",
  "icon": "icon.png",
  "banner": "banner.jpg",
  "font": {
   "regular": "fonts/Poppins-Regular.ttf",
-  "bold": "fonts/Poppins-Bold.ttf"
+  "bold": "fonts/Bangers-Regular.ttf"
  },
  "player": {
   "id": "seishun-main",
@@ -1930,7 +1930,7 @@
     "blocks": [
      {
       "type": "stack",
-      "height": 64,
+      "height": 140,
       "blocks": [
        {
         "type": "image",
@@ -1963,7 +1963,8 @@
          "repeat": "loop",
          "easing": "linear",
          "run": "always"
-        }
+        },
+        "y": 30
        },
        {
         "type": "image",
@@ -1996,7 +1997,8 @@
          "repeat": "loop",
          "easing": "linear",
          "run": "always"
-        }
+        },
+        "y": 30
        },
        {
         "type": "image",
@@ -2029,7 +2031,8 @@
          "repeat": "loop",
          "easing": "linear",
          "run": "always"
-        }
+        },
+        "y": 30
        },
        {
         "type": "image",
@@ -2059,21 +2062,22 @@
          "repeat": "loop",
          "easing": "linear",
          "run": "always"
-        }
+        },
+        "y": 30
        },
        {
         "type": "image",
         "image": "images/lyric_bubble.png",
         "width": 260,
-        "height": 62,
-        "x": 34
+        "height": 140,
+        "x": 30
        },
        {
         "type": "box",
-        "width": 222,
-        "height": 50,
+        "width": 172,
+        "height": 74,
         "x": 40,
-        "y": -2,
+        "y": -4,
         "padding": 0,
         "corner": 0,
         "gap": 0,
@@ -2082,14 +2086,23 @@
          {
           "type": "lyrics",
           "style": "custom",
-          "height": 46,
-          "size": 14,
+          "height": 74,
+          "size": 17,
+          "weight": "bold",
           "color": "#8A86A0",
           "sung": "#0B1737",
           "active": "#0B1737",
           "align": "center",
-          "lines": 2,
-          "sweep": true
+          "lines": 3,
+          "anchor": 0.2,
+          "gap": 90,
+          "sweep": true,
+          "past": {
+           "opacity": 0
+          },
+          "next": {
+           "opacity": 0
+          }
          }
         ]
        }

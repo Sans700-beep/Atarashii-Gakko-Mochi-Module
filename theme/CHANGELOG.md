@@ -1,3 +1,7 @@
+# 4.5 (Sans700)
+- Lyrics in a big round manga speech bubble; only the line being sung shows, wrapped to fit inside the bubble.
+- Manga lettering: the bold font is now Bangers (lyrics, song title, buttons' bold text). Bangers by Vernon Adams, SIL Open Font License (fonts/OFL-Bangers.txt).
+
 # 4.4.3 (Sans700) - fix
 - New player layout: the Blue Sphere Stage visualizer sits at the top, artwork (and disc/video views) 20% smaller below it.
 - Lyrics are now a compact manga panel: one girl in a blue sphere (a different one every 5 seconds) with a speech bubble.
