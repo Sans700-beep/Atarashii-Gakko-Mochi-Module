@@ -1,5 +1,7 @@
-# 4.4 (Sans700)
+# 4.3.1 (Sans700) - fix
 - Player: audio visualizer and portrait spheres moved 30dp up.
+- Cleanup: removed the duplicated player copy and leftover empty code; deleted 7 unused images.
+- Images: portrait spheres resized to their on-screen size (much lighter); library wallpaper now 1080x2400.
 
 # 4.3 (Sans700)
 - Home: Slideshow option now shows one artwork (pages can't animate images; the slideshow still plays in the player).
